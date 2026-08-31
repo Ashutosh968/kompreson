@@ -1,8 +1,36 @@
 # Offline PDF Compressor
 
+[![Build binaries](https://github.com/Ashutosh968/kompreson/actions/workflows/build.yml/badge.svg)](https://github.com/Ashutosh968/kompreson/actions/workflows/build.yml)
+[![Latest release](https://img.shields.io/github/v/release/Ashutosh968/kompreson)](https://github.com/Ashutosh968/kompreson/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A desktop GUI app that compresses PDF files entirely on your own machine.
 No internet connection is used at any point while compressing — everything
 runs locally.
+
+## Download (no Python required)
+
+Grab the prebuilt binary for your OS from the
+[Releases page](https://github.com/Ashutosh968/kompreson/releases/latest) -
+no installation, no Python needed. Just download and run it.
+
+| OS | File |
+|---|---|
+| Windows | `PDFCompressor.exe` |
+| macOS | `PDFCompressor-macos` |
+| Linux | `PDFCompressor-linux` |
+
+> **Note:** the prebuilt binaries use the built-in Python compressor
+> (image downsampling). For the best compression ratios, also install
+> [Ghostscript](https://ghostscript.com/releases/gsdnld.html) - the app
+> detects and uses it automatically if present on your system.
+>
+> **Windows users:** some antivirus tools flag PyInstaller-built `.exe`
+> files as suspicious. This is a known false positive caused by how
+> PyInstaller bundles the Python interpreter, not anything in this app's
+> code - the source is public above if you'd like to verify yourself.
+
+Prefer to run from source instead? See **Setup** below.
 
 ## How it compresses
 
@@ -62,3 +90,9 @@ python pdf_compressor.py
 - Compression ratio depends heavily on the source file: PDFs full of
   high-resolution scanned images shrink a lot; PDFs that are mostly text
   usually shrink very little (there's less to compress).
+
+## Contributing
+
+Issues and pull requests are welcome. If you run into a PDF that doesn't
+compress well, opening an issue with the PDF's general characteristics
+(scanned images vs text-heavy vs mixed) helps prioritize fixes.
