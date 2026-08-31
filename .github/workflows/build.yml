@@ -1,0 +1,50 @@
+name: Build binaries
+
+# Runs whenever you push a tag like "v1.0" - creates a build for each OS
+# and attaches them to a GitHub Release automatically.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write   # needed so the workflow can upload files to a Release
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            artifact_name: PDFCompressor.exe
+            build_path: dist/PDFCompressor.exe
+          - os: macos-latest
+            artifact_name: PDFCompressor-macos
+            build_path: dist/PDFCompressor
+          - os: ubuntu-latest
+            artifact_name: PDFCompressor-linux
+            build_path: dist/PDFCompressor
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pyinstaller pypdf Pillow
+
+      - name: Build with PyInstaller
+        run: pyinstaller --onefile --windowed --name PDFCompressor pdf_compressor.py
+
+      - name: Rename build output (macOS/Linux share a base name)
+        shell: bash
+        run: cp "${{ matrix.build_path }}" "${{ matrix.artifact_name }}"
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.artifact_name }}

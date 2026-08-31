@@ -1,0 +1,14 @@
+# PyInstaller build artifacts - never commit these, they're generated
+build/
+dist/
+*.spec
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS cruft
+.DS_Store
+Thumbs.db
